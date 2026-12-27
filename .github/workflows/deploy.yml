@@ -23,8 +23,9 @@ jobs:
           # RyuChan 通过这两个变量定位内容仓（与你 consts.ts 中的字段对应）
           PUBLIC_GITHUB_OWNER: poss-studio
           PUBLIC_GITHUB_REPO: poss-studio.github.io
+          PUBLIC_GITHUB_BRANCH: main
           # 如果你的 consts.ts 没有写死 App ID，这里也要补上
-          PUBLIC_GITHUB_APP_ID: "6412243"
+          PUBLIC_GITHUB_APP_ID: 6412243
           # RyuChan 另一套变量名（部分版本使用），一起补上更稳
           CONTENT_REPO_OWNER: poss-studio
           CONTENT_REPO_NAME: poss-studio.github.io
