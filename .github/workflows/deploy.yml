@@ -24,7 +24,7 @@ jobs:
           PUBLIC_GITHUB_OWNER: poss-studio
           PUBLIC_GITHUB_REPO: poss-studio.github.io
           # 如果你的 consts.ts 没有写死 App ID，这里也要补上
-          PUBLIC_GITHUB_APP_ID: ${{ vars.PUBLIC_GITHUB_APP_ID }}
+          PUBLIC_GITHUB_APP_ID: "6412243"
           # RyuChan 另一套变量名（部分版本使用），一起补上更稳
           CONTENT_REPO_OWNER: poss-studio
           CONTENT_REPO_NAME: poss-studio.github.io
