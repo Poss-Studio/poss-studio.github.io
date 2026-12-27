@@ -1,30 +1,35 @@
-- name: April
-  avatar: https://picbed.131714.xyz/picbed/20250726061546364.png
-  description: 人间四月芳菲尽！
-  url: https://www.zhaocloud.work
-  badge: 邻居
-- name: zzz
-  avatar: https://blog.904002.xyz/avatar.webp
-  description: 冠以名则六欲泛生，止于此则七情方休。
-  url: https://blog.904002.xyz
-  badge: 室友
-- name: Chen
-  avatar: https://avatars.githubusercontent.com/u/218989102?v=4
-  description: Please let me have better code.
-  url: https://blog.shiyangya.dpdns.org
-  badge: 室友
-- name: kuncode
-  avatar: https://www.kuncodeascension.fun/img/logo.jpg
-  description: 代码飞升
-  url: https://www.kuncodeascension.fun
-  badge: 邻居
-- name: Miuna
-  avatar: https://blog.000.moe/images/uploads/1768632093006-5ozymr.jpg
-  description: A ACGN Fans And Lolicon
-  url: https://blog.000.moe
-  badge: 邻居
-- name: Nywerya
-  avatar: https://blog.nywerya.xyz/profile.png
-  description: 喜欢音乐,绘画,ACG,编程,硬件,设计,建模,东方Project
-  url: https://blog.nywerya.xyz
-  badge: 邻居
+- name: TheCW
+  avatar: https://avatars.githubusercontent.com/u/8187501?v=4
+  description: ''
+  url: https://github.com/theniceboy
+  badge: 星际玩家
+- name: Rexim(Meow~!)
+  avatar: /images/friends/avatar-1.png
+  description: 一个后端技术宅.喜欢编程喵~!
+  url: https://poss-studio.github.io
+  badge: Myself
+- name: Unixchad
+  avatar: https://avatars.githubusercontent.com/u/185583870?v=4
+  description: ''
+  url: https://github.com/gnuunixchad
+  badge: 喜欢的Unix channel
+- name: TPPPP72
+  avatar: https://i0.hdslb.com/bfs/face/76f7374e901d1e325e2e128dfc749dd7e7cd06b3.jpg@96w_96h_1c_1s_!web-avatar.avif
+  description: ''
+  url: www.tpppp.wiki
+  badge: Cpp channel
+- name: 真理元素
+  avatar: https://i0.hdslb.com/bfs/face/3e3e6ffa4dc1325d326371ec711d78b6d32d1661.jpg@96w_96h_1c_1s_!web-avatar.avif
+  description: ''
+  url: https://www.veritasium.com/
+  badge: 硬核知识科普(CS)
+- name: 猫豆腐Official
+  avatar: https://i0.hdslb.com/bfs/garb/open/27bbfc1d5b263a64337285af5d3b988fdb91eedf.png@144w_144h_!web-avatar.avif
+  description: ''
+  url: https://onimai.jp
+  badge: ''
+- name: 软件工艺师
+  avatar: https://i0.hdslb.com/bfs/face/b9156496b6f7a934731143e57f7eb89a19ca0aff.jpg@96w_96h_1c_1s_!web-avatar.avif
+  description: Rust/C# 开发者
+  url: https://www.bilibili.com/video/BV1hp4y1k7SV/
+  badge: ''
