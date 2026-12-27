@@ -25,9 +25,9 @@ jobs:
         uses: withastro/action@v5
         # 如果你的项目使用了 pnpm，Astro Action 会自动检测，通常无需额外配置。
         # 如需指定，可取消注释以下行：
-        # with:
-        #   package-manager: pnpm@latest
-        #   build-cmd: pnpm run build
+        with:
+           package-manager: pnpm@latest
+           build-cmd: pnpm run build
 
   deploy:
     needs: build
