@@ -28,6 +28,7 @@ jobs:
         with:
            package-manager: pnpm@latest
            build-cmd: pnpm run build
+          node-version: 22
 
   deploy:
     needs: build
