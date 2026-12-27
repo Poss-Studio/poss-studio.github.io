@@ -13,6 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: github-pages          # 👈 让 build job 也能访问该环境的 vars/配置
     steps:
       - name: Checkout your repository
         uses: actions/checkout@v5
@@ -20,19 +21,18 @@ jobs:
       - name: Install, build, and upload your site
         uses: withastro/action@v5
         env:
-          # RyuChan 通过这两个变量定位内容仓（与你 consts.ts 中的字段对应）
           PUBLIC_GITHUB_OWNER: poss-studio
           PUBLIC_GITHUB_REPO: poss-studio.github.io
           PUBLIC_GITHUB_BRANCH: main
-          # 如果你的 consts.ts 没有写死 App ID，这里也要补上
-          PUBLIC_GITHUB_APP_ID: 6412243
-          # RyuChan 另一套变量名（部分版本使用），一起补上更稳
+          PUBLIC_GITHUB_APP_ID: "6412243"
+          PUBLIC_GITHUB_ENCRYPT_KEY: "wudishiduomejimo"
+          # 保留 CONTENT_REPO_* 作为兜底，部分版本/分支可能读取这组变量
           CONTENT_REPO_OWNER: poss-studio
           CONTENT_REPO_NAME: poss-studio.github.io
         with:
           node-version: 22
-          package-manager: pnpm@latest
-          build-cmd: pnpm astro build
+          # 不要写 package-manager，让 action 自动读取 package.json 的 packageManager 字段
+          # 不要写 build-cmd，让 action 走 package.json 的 build 脚本
 
   deploy:
     needs: build
