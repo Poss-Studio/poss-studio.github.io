@@ -106,7 +106,8 @@ export async function putFile(token: string, owner: string, repo: string, path: 
 }
 
 export async function getRef(token: string, owner: string, repo: string, ref: string): Promise<{ sha: string }> {
-	const res = await fetch(`${GH_API}/repos/${owner}/${repo}/git/ref/${encodeURIComponent(ref)}`, {
+	const encodedRef = ref.split('/').map(encodeURIComponent).join('/')
+	const res = await fetch(`${GH_API}/repos/${owner}/${repo}/git/ref/${encodedRef}`, {
 		headers: {
 			Authorization: `Bearer ${token}`,
 			Accept: 'application/vnd.github+json',
@@ -115,7 +116,11 @@ export async function getRef(token: string, owner: string, repo: string, ref: st
 	})
 	if (res.status === 401) handle401Error()
 	if (res.status === 422) handle422Error()
-	if (!res.ok) throw new Error(`get ref failed: ${res.status}`)
+	if (!res.ok) {
+		const errorData: { message?: string } | null = await res.json().catch(() => null)
+		const detail = errorData?.message ? `: ${errorData.message}` : ''
+		throw new Error(`get ref failed: ${res.status} (${owner}/${repo}@${ref})${detail}`)
+	}
 	const data = await res.json()
 	return { sha: data.object.sha }
 }
@@ -180,7 +185,8 @@ export async function createCommit(token: string, owner: string, repo: string, m
 }
 
 export async function updateRef(token: string, owner: string, repo: string, ref: string, sha: string, force = false): Promise<void> {
-	const res = await fetch(`${GH_API}/repos/${owner}/${repo}/git/refs/${encodeURIComponent(ref)}`, {
+	const encodedRef = ref.split('/').map(encodeURIComponent).join('/')
+	const res = await fetch(`${GH_API}/repos/${owner}/${repo}/git/refs/${encodedRef}`, {
 		method: 'PATCH',
 		headers: {
 			Authorization: `Bearer ${token}`,
