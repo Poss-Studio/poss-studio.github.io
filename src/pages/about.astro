@@ -1,0 +1,108 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import Card from "@/components/templates/Card.astro";
+import GitHubStats from "@/components/mdx/GitHubStats.astro";
+import { getCollection } from "astro:content";
+import aboutConfig from "@/data/about-config";
+
+const aboutEntries = await getCollection('about');
+const aboutEntry = aboutEntries[0];
+const { Content } = aboutEntry ? await aboutEntry.render() : { Content: null };
+const cfg = aboutConfig;
+---
+
+<BaseLayout title={cfg.page?.title || "About"} isIndexed={false}>
+  <Card class="p-4 md:p-8 relative">
+    <!-- 编辑按钮 -->
+    <a
+      href="/about-edit"
+      class="absolute top-4 right-4 md:top-6 md:right-6 btn btn-sm btn-primary gap-2 rounded-xl font-semibold shadow-lg shadow-primary/20 z-10"
+      title="在线编辑代码"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>编辑
+    </a>
+
+    <div class="space-y-10 mb-8 mt-10 md:mt-0">
+      <!-- Profile Section -->
+      <section class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+        <div class="avatar">
+          <div
+            class="w-32 h-32 md:w-40 md:h-40 rounded-xl ring ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden"
+          >
+            <img src={aboutEntry?.data?.avatar || cfg.avatar || "/profile.png"} alt={aboutEntry?.data?.displayName || cfg.name} width="160" height="160" loading="eager" />
+          </div>
+        </div>
+
+        <div class="flex-1 text-center md:text-left">
+          <h1 class="text-3xl md:text-4xl font-bold mb-2">{aboutEntry?.data?.title || cfg.displayName || cfg.name}</h1>
+          <p class="text-xl text-base-content/80 mb-4">{cfg.title}</p>
+
+          <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
+            {cfg.links?.map((link) => (
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : "_self"}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : ""}
+                class="btn btn-sm btn-outline gap-2"
+                aria-label={link.ariaLabel}
+              >
+                <Icon name={link.icon} class="w-4 h-4" />
+                <span>{link.title}</span>
+              </a>
+            ))}
+          </div>
+
+          <div class="text-base-content/80 leading-relaxed">
+            {cfg.description?.map((desc) => (
+              <p class={desc !== cfg.description[0] ? "mt-2" : ""}>{desc}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- About This Site (from markdown) -->
+      <section>
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:info" class="w-6 h-6 text-primary" />
+          <span>关于本站</span>
+        </h2>
+
+        {Content && (
+          <div class="prose prose-base dark:prose-invert max-w-none">
+            <Content />
+          </div>
+        )}
+      </section>
+
+      <!-- GitHub Stats -->
+      <section>
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:github" class="w-6 h-6 text-primary" />
+          <span>开源贡献</span>
+        </h2>
+
+        <GitHubStats username={cfg.githubUsername} showLanguages={false} showCommitGraph={true} />
+      </section>
+
+      <!-- Tech Stack -->
+      <section>
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:code-2" class="w-6 h-6 text-primary" />
+          <span>技术栈</span>
+        </h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {cfg.techStack?.map((tech) => (
+            <div class="flex flex-col items-center justify-center p-4 bg-base-200 rounded-lg hover:bg-base-300 transition-colors">
+              <div class="text-3xl mb-2" style={{ color: tech.color }}>
+                <Icon name={tech.icon} class="w-10 h-10" />
+              </div>
+              <span class="text-sm font-medium">{tech.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </Card>
+</BaseLayout>

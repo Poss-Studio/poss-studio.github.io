@@ -1,0 +1,77 @@
+---
+import { musicList } from "@/data/music";
+import { MUSIC_CONFIG } from "@/config";
+// 默认播放第一首
+const initialSong = musicList[0] || {};
+// 动态增量配置在服务端序列化后传给客户端脚本：
+// @/config 顶层用 node:fs 读 YAML，绝不能在浏览器脚本里 import（会让引擎初始化整段挂掉）
+const musicDynamicConfig = JSON.stringify({
+    api: MUSIC_CONFIG?.api,
+    playlists: (MUSIC_CONFIG?.playlists || []).map((pl) => ({ id: pl.id, server: pl.server, type: pl.type })),
+}).replace(/</g, "\\u003c");
+---
+<div transition:persist="ryuchan-global-audio-wrapper">
+    <!-- 全局音频元素，持久化 -->
+    <audio id="global-audio-player"></audio>
+
+    <!-- 迷你播放器容器，只在非音乐页面显示 -->
+    <div id="mini-player-container" class="fixed bottom-8 left-8 z-[999] flex flex-col items-start gap-4 pointer-events-none opacity-0 transition-opacity duration-300">
+        <!-- 展开的卡片 -->
+        <div id="mini-player-card" class="bg-neu-base/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md p-4 rounded-3xl shadow-neu-out border border-white/20 dark:border-white/10 w-64 translate-y-4 opacity-0 scale-95 transition-all duration-300 origin-bottom-left pointer-events-auto">
+            <div class="flex gap-4">
+                <div class="w-16 h-16 rounded-xl overflow-hidden shadow-md shrink-0">
+                    <img id="mini-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover" alt="cover"/>
+                </div>
+                <div class="flex flex-col justify-center min-w-0 flex-1">
+                    <h3 id="mini-title" class="font-bold text-neu-text text-sm truncate">{initialSong.title || "RyuChan"}</h3>
+                    <p id="mini-artist" class="text-xs text-neu-text-muted truncate mt-1">{initialSong.artist || "Music"}</p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-4 px-4">
+                <button id="mini-prev" class="text-neu-text-muted hover:text-neu-text transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+                </button>
+                <button id="mini-play" class="w-14 h-14 rounded-full bg-neu-btn-bg text-neu-btn-text shadow-neu-out flex items-center justify-center hover:scale-105 transition-transform">
+                    <svg id="mini-icon-play" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1 fill-current"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg id="mini-icon-pause" class="hidden fill-current" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+                <button id="mini-next" class="text-neu-text-muted hover:text-neu-text transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 悬浮圆形按钮 -->
+        <button id="mini-fab" class="w-16 h-16 rounded-full bg-neu-base/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md shadow-neu-out border border-white/20 dark:border-white/10 flex items-center justify-center relative overflow-hidden group pointer-events-auto transition-transform hover:scale-105 active:scale-95">
+            <div class="absolute inset-0 rounded-full animate-spin-slow" id="mini-fab-spin" style="animation-play-state: paused;">
+                <img id="mini-fab-cover" src={initialSong.cover || "/favicon.svg"} class="w-full h-full object-cover opacity-60" alt="fab-cover"/>
+            </div>
+            <!-- Center Icon -->
+            <div class="relative z-10 w-9 h-9 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center text-white">
+                <div class="w-3.5 h-3.5 flex gap-0.5 items-end justify-center group-hover:hidden" id="mini-fab-visualizer">
+                    <div class="w-0.5 bg-white h-1.5 rounded-full transition-all duration-300"></div>
+                    <div class="w-0.5 bg-white h-3 rounded-full transition-all duration-300"></div>
+                    <div class="w-0.5 bg-white h-2 rounded-full transition-all duration-300"></div>
+                    <div class="w-0.5 bg-white h-2.5 rounded-full transition-all duration-300"></div>
+                </div>
+                <!-- Play/Pause Icons (Shown on Hover) -->
+                <div id="mini-fab-controls" class="hidden group-hover:flex items-center justify-center w-full h-full">
+                    <svg id="mini-fab-icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 fill-current ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg id="mini-fab-icon-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 fill-current hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </div>
+            </div>
+        </button>
+    </div>
+</div>
+
+
+<script type="application/json" id="ryuchan-music-dynamic-config" set:html={musicDynamicConfig}></script>
+<script>
+    import { musicList } from "@/data/music";
+    import { initGlobalAudio } from "@/features/music/global-audio.js";
+    let musicConfig = {};
+    try {
+        musicConfig = JSON.parse(document.getElementById("ryuchan-music-dynamic-config")?.textContent || "{}");
+    } catch {}
+    initGlobalAudio(JSON.stringify(musicList), musicConfig);
+</script>

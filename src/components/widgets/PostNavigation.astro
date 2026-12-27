@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  prevPost?: CollectionEntry<"blog">;
+  nextPost?: CollectionEntry<"blog">;
+}
+
+const { prevPost, nextPost } = Astro.props;
+---
+
+<div class="post-navigation">
+  {
+    nextPost ? (
+      <a href={`/blog/${nextPost.slug}`} class="nav-card group" data-pagefind-ignore>
+        <div class="nav-label">← 更新一篇</div>
+        <div class="nav-title group-hover:text-primary">{nextPost.data.title}</div>
+      </a>
+    ) : (
+      <div class="nav-card empty">
+        <div class="nav-label">← 更新一篇</div>
+        <div class="nav-title opacity-50">已经是最新啦</div>
+      </div>
+    )
+  }
+
+  {
+    prevPost ? (
+      <a href={`/blog/${prevPost.slug}`} class="nav-card group text-right" data-pagefind-ignore>
+        <div class="nav-label">更早一篇 →</div>
+        <div class="nav-title group-hover:text-primary">{prevPost.data.title}</div>
+      </a>
+    ) : (
+      <div class="nav-card empty text-right">
+        <div class="nav-label">更早一篇 →</div>
+        <div class="nav-title opacity-50">已经到底啦</div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .post-navigation {
+    @apply flex flex-col md:flex-row gap-4 my-8 w-full;
+  }
+
+  .nav-card {
+    @apply flex-1 rounded-2xl border border-base-300 bg-base-100/50 px-5 py-4 transition-all duration-300;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.nav-card:hover {
+    @apply border-primary/50 bg-base-200/80 shadow-lg -translate-y-0.5;
+  }
+
+  .nav-label {
+    @apply text-xs opacity-55 mb-1.5;
+  }
+
+  .nav-title {
+    @apply font-bold line-clamp-2 transition-colors;
+  }
+</style>

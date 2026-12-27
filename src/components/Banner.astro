@@ -1,0 +1,417 @@
+---
+import {
+  BANNER_CONFIG,
+  BANNER_HEIGHT,
+  SITE_PAGES,
+  TYPEWRITER_TEXTS,
+} from "@config";
+
+// Banner 只显示配置文件 site.pages 里的自定义文本，
+// 不使用页面/文章标题（避免被当作文章标题，也与搜索索引无关）。
+// 文章详情页没有专属配置，沿用 home 的自定义文本 + 打字机。
+const currentPath = Astro.url.pathname;
+const isBlogPost =
+  currentPath.startsWith("/blog/") &&
+  !currentPath.includes("/blog/page/") &&
+  !currentPath.includes("/blog/tag/") &&
+  !currentPath.includes("/blog/category/");
+const isHome = currentPath === "/";
+const pageKey = isHome || isBlogPost
+  ? "home"
+  : currentPath.replace(/^\//, "").replace(/\/$/, "").split("/")[0];
+const pageConfig = SITE_PAGES[pageKey] ?? SITE_PAGES["home"] ?? {};
+const useLargeFont = isHome || isBlogPost;
+const useTypewriter = isHome || isBlogPost;
+const displayTitle = pageConfig.title || "";
+const displaySubtitle = pageConfig.subtitle || "";
+const hasTitle = displayTitle !== "";
+const hasSubtitle = displaySubtitle !== "";
+
+const bannerHeight = BANNER_HEIGHT;
+
+// 随机图 API 配置
+const RANDOM_API_URL = BANNER_CONFIG?.randomUrl;
+// 首屏图片：服务端生成一个随机种子，确保每次刷新（或构建）时有一张初始图
+const initialRandomImage = `${RANDOM_API_URL}?t=${Date.now()}`;
+---
+
+<div id="banner" class="banner" data-pagefind-ignore>
+  <div class="banner-inner h-full w-full relative overflow-hidden">
+    <!-- 背景层：当前显示的图片 -->
+    <div 
+      id="banner-bg-current"
+      class="absolute left-0 top-0 h-full w-full bg-cover bg-center bg-no-repeat z-0 transition-opacity duration-1000"
+      style={{ backgroundImage: `url(${initialRandomImage})` }}
+    ></div>
+
+    <!-- 背景层：下一张预加载的图片 (初始隐藏) -->
+    <div 
+      id="banner-bg-next"
+      class="absolute left-0 top-0 h-full w-full bg-cover bg-center bg-no-repeat z-0 opacity-0 transition-opacity duration-1000"
+    ></div>
+
+    <!-- 遮罩层 -->
+    <div class="absolute left-0 top-0 z-10 h-full w-full transition-colors duration-300 bg-black/40"></div>
+
+    <!-- 显示标题和副标题 -->
+    {
+      (hasTitle || hasSubtitle) && (
+        <div class="relative z-20 h-[95%] w-full pointer-events-none">
+          <div class="absolute left-1/2 top-1/2 w-4/5 -translate-x-1/2 -translate-y-1/2 lg:w-3/4">
+            <div class="flex flex-col pointer-events-auto">
+              {hasTitle && (
+                <div
+                  class={`title font-banner ${useLargeFont ? "text-4xl md:text-6xl lg:text-8xl" : "text-3xl md:text-4xl lg:text-6xl"}`}
+                >
+                  {displayTitle}
+                </div>
+              )}
+              {hasSubtitle && (
+                <div
+                  class={`subtitle font-banner ${useLargeFont ? "text-xl md:text-2xl lg:text-4xl" : "text-base md:text-lg lg:text-2xl"}`}
+                >
+                  {useTypewriter ? (
+                    <span id="typewriter-text">{displaySubtitle}</span>
+                  ) : (
+                    displaySubtitle
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- 波浪动画效果 -->
+  <div class="waves">
+    <svg
+      class="waves"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      viewBox="0 24 150 28"
+      preserveAspectRatio="none"
+      shape-rendering="auto"
+    >
+      <defs>
+        <path
+          id="gentle-wave"
+          d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+        ></path>
+      </defs>
+      <g class="parallax">
+        <use
+          xlink:href="#gentle-wave"
+          x="48"
+          y="0"
+          class="opacity-25"
+          style={{ animationDelay: "-2s", animationDuration: "7s" }}></use>
+        <use
+          xlink:href="#gentle-wave"
+          x="48"
+          y="3"
+          class="opacity-50"
+          style={{ animationDelay: "-3s", animationDuration: "10s" }}></use>
+        <use
+          xlink:href="#gentle-wave"
+          x="48"
+          y="5"
+          class="opacity-75"
+          style={{ animationDelay: "-4s", animationDuration: "13s" }}></use>
+        <use
+          xlink:href="#gentle-wave"
+          x="48"
+          y="7"
+          style={{ animationDelay: "-5s", animationDuration: "20s" }}></use>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 打字机效果脚本 -->
+<script define:vars={{ TYPEWRITER_TEXTS, useTypewriter }} is:inline>
+  document.addEventListener("astro:page-load", () => {
+    if (!useTypewriter || !TYPEWRITER_TEXTS || TYPEWRITER_TEXTS.length === 0) {
+      return;
+    }
+
+    const typewriterElement = document.getElementById("typewriter-text");
+    if (!typewriterElement) return;
+
+    let currentTextIndex = 0;
+    let currentCharIndex = 0;
+    let isDeleting = false;
+    let typeSpeed = 150;
+    let deleteSpeed = 50;
+    let pauseTime = 2500;
+
+    function typewriterTick() {
+      const currentText = TYPEWRITER_TEXTS[currentTextIndex];
+
+      if (isDeleting) {
+        typewriterElement.textContent = currentText.substring(
+          0,
+          currentCharIndex - 1,
+        );
+        currentCharIndex--;
+
+        if (currentCharIndex === 0) {
+          isDeleting = false;
+          currentTextIndex = (currentTextIndex + 1) % TYPEWRITER_TEXTS.length;
+          setTimeout(typewriterTick, 300);
+          return;
+        }
+
+        setTimeout(typewriterTick, deleteSpeed);
+      } else {
+        typewriterElement.textContent = currentText.substring(
+          0,
+          currentCharIndex + 1,
+        );
+        currentCharIndex++;
+
+        if (currentCharIndex === currentText.length) {
+          setTimeout(() => {
+            isDeleting = true;
+            typewriterTick();
+          }, pauseTime);
+          return;
+        }
+
+        setTimeout(typewriterTick, typeSpeed);
+      }
+    }
+
+    setTimeout(typewriterTick, 500);
+  });
+</script>
+
+<!-- 随机图轮播脚本 -->
+<script define:vars={{ RANDOM_API_URL }} is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const bgCurrent = document.getElementById("banner-bg-current");
+    const bgNext = document.getElementById("banner-bg-next");
+    const banner = document.getElementById("banner");
+    
+    if (!bgCurrent || !bgNext || !banner || !RANDOM_API_URL) return;
+
+    // 配置参数
+    const INTERVAL_TIME = 8000; // 轮播间隔 (ms) - 增加间隔减少频繁切换
+    const TRANSITION_DURATION = 600; // 切换动画时长 (ms) - 加快动画
+    
+    let timer = null;
+    let isAnimating = false;
+    let nextUrl = null;
+    let preloadTimer = null;
+
+    // 生成带随机参数的 URL
+    const getRandomUrl = () => `${RANDOM_API_URL}?t=${Date.now()}`;
+
+    // 预加载图片
+    const preloadImage = (url) => {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = reject;
+        img.src = url;
+      });
+    };
+
+    // 提前预加载下一张图
+    const preloadNextImage = () => {
+      if (!RANDOM_API_URL) return;
+      const url = getRandomUrl();
+      preloadImage(url).then(() => {
+        nextUrl = url;
+      }).catch(() => {
+        nextUrl = null;
+      });
+    };
+
+    // 切换图片逻辑
+    const switchImage = async () => {
+      if (isAnimating) return;
+      
+      // 检查页面可见性，如果不可见则跳过本次切换
+      if (document.hidden) {
+        // 即使跳过切换，也要预加载下一张图
+        preloadNextImage();
+        return;
+      }
+
+      // 检查元素是否在视口内
+      const isBackgroundMode = document.documentElement.getAttribute("data-banner-mode") === "background";
+      const rect = banner.getBoundingClientRect();
+      if (!isBackgroundMode && (rect.bottom < 0 || rect.top > window.innerHeight)) {
+        preloadNextImage();
+        return;
+      }
+
+      try {
+        // 使用预加载的图片 URL，如果没有则重新获取
+        const currentNextUrl = nextUrl || getRandomUrl();
+        nextUrl = null;
+        
+        // 如果没有预加载，需要先加载
+        if (!nextUrl) {
+          await preloadImage(currentNextUrl);
+        }
+
+        isAnimating = true;
+
+        // 1. 设置下一张图
+        bgNext.style.backgroundImage = `url(${currentNextUrl})`;
+        
+        // 2. 淡入下一张图
+        bgNext.classList.remove("opacity-0");
+
+        // 3. 等待过渡结束
+        setTimeout(() => {
+          // 4. 将当前图更新为新图，并重置状态
+          bgCurrent.style.backgroundImage = `url(${currentNextUrl})`;
+          document.documentElement.style.setProperty('--banner-image-url', `url(${currentNextUrl})`);
+          
+          // 5. 瞬间隐藏 next 层，为下一次做准备
+          bgNext.style.transition = "none";
+          bgNext.classList.add("opacity-0");
+          
+          // 强制重绘
+          bgNext.offsetHeight; 
+          
+          // 恢复 transition
+          bgNext.style.transition = "";
+          
+          isAnimating = false;
+          
+          // 提前预加载下一张图
+          preloadNextImage();
+        }, TRANSITION_DURATION);
+
+      } catch (error) {
+        console.error("Failed to load next banner image:", error);
+        isAnimating = false;
+        preloadNextImage();
+      }
+    };
+
+    // 启动轮播
+    const startCarousel = () => {
+      if (timer) clearInterval(timer);
+      // 提前预加载第一张图
+      preloadNextImage();
+      timer = setInterval(switchImage, INTERVAL_TIME);
+    };
+
+    // 停止轮播
+    const stopCarousel = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    // 监听可见性变化
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const isBackgroundMode = document.documentElement.getAttribute("data-banner-mode") === "background";
+        if (entry.isIntersecting || isBackgroundMode) {
+          startCarousel();
+        } else {
+          stopCarousel();
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    observer.observe(banner);
+
+    // 监听 Banner 模式变化
+    const modeObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === "attributes" && mutation.attributeName === "data-banner-mode") {
+          const isBackgroundMode = document.documentElement.getAttribute("data-banner-mode") === "background";
+          if (isBackgroundMode) {
+            startCarousel();
+          } else {
+            const isHidden = document.documentElement.getAttribute("data-banner-mode") === "hidden";
+            if (isHidden) {
+              stopCarousel();
+            }
+          }
+        }
+      });
+    });
+
+    modeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-banner-mode"]
+    });
+
+    // 页面卸载时清理
+    document.addEventListener("astro:before-swap", () => {
+      stopCarousel();
+      observer.disconnect();
+      modeObserver.disconnect();
+      if (preloadTimer) clearTimeout(preloadTimer);
+    }, { once: true });
+  });
+</script>
+
+<style define:vars={{ bannerHeight }}>
+  .banner {
+    @apply relative opacity-100;
+    height: 40vh;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  #banner-bg-current,
+  #banner-bg-next {
+    will-change: opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .banner {
+      height: var(--bannerHeight);
+    }
+  }
+
+  .title {
+    @apply mt-8 text-center font-bold drop-shadow-lg lg:mt-1 text-white;
+    font-family: var(--title-font);
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    @apply text-center drop-shadow-md text-white;
+    font-family: var(--subtitle-font);
+    white-space: pre-line;
+    line-height: 1.3;
+    min-height: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .waves {
+    @apply absolute -bottom-[1px] h-[10vh] max-h-[9.375rem] min-h-[3.125rem] w-full z-10;
+    @apply md:h-[15vh];
+  }
+
+  .waves > .parallax use {
+    fill: var(--banner-wave-bg);
+    animation: wave 25s cubic-bezier(0.5, 0.5, 0.45, 0.5) infinite;
+  }
+
+  @keyframes wave {
+    0% {
+      transform: translate3d(-90px, 0, 0);
+    }
+    100% {
+      transform: translate3d(85px, 0, 0);
+    }
+  }
+</style>
