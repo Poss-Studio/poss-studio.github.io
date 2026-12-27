@@ -12,12 +12,12 @@ site:
     code: snazzy-light
   date_format: ddd MMM DD YYYY
   banner:
-    enableRandom: true
+    enableRandom: false
     randomUrl: https://t.alcy.cc/ycy
     randomCount: 5
     height: 70vh
     images:
-      - https://tc.alcy.cc/q/20250908/b2d656670551cb9ea6eda7b46b6c8ec0.webp
+      - https://github.com/Poss-Studio/dotfiles/blob/main/Yep3.png
   menu:
     - id: write
       text: 写作
