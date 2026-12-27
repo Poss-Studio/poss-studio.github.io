@@ -1,111 +1,151 @@
 [
   {
-    "id": "4f7a2b1c",
-    "date": "2024-05-20",
-    "event": "新世纪福音战士",
-    "title": "明日香头像",
-    "description": "明日香头像收集",
-    "icon": "🌟",
+    "id": "01db5329",
+    "date": "2026-12-27",
+    "event": "新相册",
+    "title": "",
+    "description": "",
+    "icon": "📷",
     "photos": [
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/s9akpRBI.png",
-        "variant": "1x1",
-        "title": "Asuka01",
-        "description": "One"
+        "src": "/image/albums/01db5329-0-1798340724391.png",
+        "variant": "4x5",
+        "title": "绪山真寻"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/a6zcpbxK.png",
+        "src": "/image/albums/01db5329-1-1798340720193.png",
         "variant": "1x1",
-        "title": "Asuka02",
-        "description": "Two"
+        "title": "avatar"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/MPtJV0dP.png",
-        "variant": "1x1",
-        "title": "Asuka03",
-        "description": "Three"
+        "src": "/image/albums/01db5329-2-1798340722241.jpg",
+        "variant": "4x3",
+        "title": "banner"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/hPdtnO6w.png",
-        "variant": "1x1",
-        "title": "Asuka04",
-        "description": "Four"
+        "src": "/image/albums/01db5329-3-1798340726850.webp",
+        "variant": "4x3",
+        "title": "ECLISE"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/quY1G94a.png",
-        "variant": "1x1",
-        "title": "Asuka05",
-        "description": "Five"
+        "src": "/image/albums/01db5329-4-1798340727985.png",
+        "variant": "4x3",
+        "title": "fetch"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/azySD1LG.png",
-        "variant": "1x1",
-        "title": "Asuka06",
-        "description": "Six"
+        "src": "/image/albums/01db5329-5-1798340728692.png",
+        "variant": "9x16",
+        "title": "FP_girl"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E6%98%8E%E6%97%A5%E9%A6%99/pFBlu1J4.png",
-        "variant": "1x1",
-        "title": "Asuka07",
-        "description": "Seven"
-      }
-    ]
-  },
-  {
-    "id": "8e3d6f9a",
-    "date": "2024-07-15",
-    "event": "电锯人",
-    "title": "蕾塞头像",
-    "description": "蕾塞头像收集",
-    "icon": "💥",
-    "photos": [
-      {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/ACPZpnhV.png",
-        "variant": "1x1",
-        "title": "Reze01",
-        "description": "One"
+        "src": "/image/albums/01db5329-6-1798340730740.gif",
+        "variant": "4x5",
+        "title": "Happy"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/Xl16Hugp.png",
+        "src": "/image/albums/01db5329-7-1798340732823.png",
         "variant": "1x1",
-        "title": "Reze02",
-        "description": "Two"
+        "title": "Haskell_icon"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/S1bQntz7.png",
-        "variant": "1x1",
-        "title": "Reze03",
-        "description": "Three"
+        "src": "/image/albums/01db5329-8-1798340734623.png",
+        "variant": "4x3",
+        "title": "Hood1"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/mEcySA90.png",
-        "variant": "1x1",
-        "title": "Reze04",
-        "description": "Four"
+        "src": "/image/albums/01db5329-9-1798340733580.png",
+        "variant": "4x3",
+        "title": "icy"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/E0s2XTG3.png",
-        "variant": "1x1",
-        "title": "Reze05",
-        "description": "Five"
+        "src": "/image/albums/01db5329-10-1798340737601.png",
+        "variant": "4x3",
+        "title": "knife"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/8LrckBWX.png",
-        "variant": "1x1",
-        "title": "Reze06",
-        "description": "Six"
+        "src": "/image/albums/01db5329-11-1798340738933.jpg",
+        "variant": "4x3",
+        "title": "lib"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/ugQ6XHS7.png",
-        "variant": "1x1",
-        "title": "Reze07",
-        "description": "Seven"
+        "src": "/image/albums/01db5329-12-1798340740674.png",
+        "variant": "4x3",
+        "title": "main"
       },
       {
-        "src": "https://img.131714.xyz/file/blog/Albums/%E8%95%BE%E5%A1%9E/4RvA9WQm.png",
+        "src": "/image/albums/01db5329-13-1798340742107.jpg",
         "variant": "1x1",
-        "title": "Reze08",
-        "description": "Eight"
+        "title": "me"
+      },
+      {
+        "src": "/image/albums/01db5329-14-1798340742723.jpg",
+        "variant": "4x5",
+        "title": "Meow"
+      },
+      {
+        "src": "/image/albums/01db5329-15-1798340744057.png",
+        "variant": "9x16",
+        "title": "model"
+      },
+      {
+        "src": "/image/albums/01db5329-16-1798340745281.png",
+        "variant": "9x16",
+        "title": "MySelf"
+      },
+      {
+        "src": "/image/albums/01db5329-17-1798340746817.png",
+        "variant": "4x3",
+        "title": "preview2"
+      },
+      {
+        "src": "/image/albums/01db5329-18-1798340749992.png",
+        "variant": "9x16",
+        "title": "preview4"
+      },
+      {
+        "src": "/image/albums/01db5329-19-1798340748251.png",
+        "variant": "4x5",
+        "title": "preview5"
+      },
+      {
+        "src": "/image/albums/01db5329-20-1798340752963.png",
+        "variant": "4x3",
+        "title": "rains"
+      },
+      {
+        "src": "/image/albums/01db5329-21-1798340755932.png",
+        "variant": "4x3",
+        "title": "Rexim"
+      },
+      {
+        "src": "/image/albums/01db5329-22-1798340756955.png",
+        "variant": "4x3",
+        "title": "stay"
+      },
+      {
+        "src": "/image/albums/01db5329-23-1798340759208.png",
+        "variant": "4x3",
+        "title": "travel"
+      },
+      {
+        "src": "/image/albums/01db5329-24-1798340762382.png",
+        "variant": "4x3",
+        "title": "Yeo"
+      },
+      {
+        "src": "/image/albums/01db5329-25-1798340765763.png",
+        "variant": "9x16",
+        "title": "Yep2"
+      },
+      {
+        "src": "/image/albums/01db5329-26-1798340772008.png",
+        "variant": "4x3",
+        "title": "Yep3"
+      },
+      {
+        "src": "/image/albums/01db5329-27-1798340768938.png",
+        "variant": "4x3",
+        "title": "Yep4"
       }
     ]
   }
