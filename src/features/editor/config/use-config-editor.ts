@@ -455,6 +455,11 @@ export function useConfigEditor() {
             const token = await getAuthToken()
             if (!token) throw new Error('未授权')
 
+            const toastId = toast.loading('正在获取分支信息...')
+            const refName = `heads/${GITHUB_CONFIG.BRANCH}`
+            const ref = await getRef(token, GITHUB_CONFIG.OWNER, GITHUB_CONFIG.REPO, refName)
+            const currentCommitSha = ref.sha
+
             // 保存前将原始自定义歌单文本刷入 musicData，防止丢失未解析完成的编辑
             // 构建合并后的 musicData 用于保存（不依赖 setState 的异步更新）
             let musicDataForSave = musicData ? JSON.parse(JSON.stringify(musicData)) : { songs: [], playlistCounts: {}, playlistSongs: {} }
@@ -490,8 +495,6 @@ export function useConfigEditor() {
                 musicDataForSave.songs = Array.from(songMap.values())
             }
             setMusicData(musicDataForSave)
-
-            const toastId = toast.loading('🚀 正在初始化保存...')
 
             let configToUpdate = parsedConfig ? JSON.parse(JSON.stringify(parsedConfig)) : null
             const treeItems: TreeItem[] = []
@@ -596,13 +599,6 @@ export function useConfigEditor() {
             }
 
             // 4. Create Commit
-            toast.loading('正在获取分支信息...', { id: toastId })
-
-            // Get current ref
-            const refName = `heads/${GITHUB_CONFIG.BRANCH}`
-            const ref = await getRef(token, GITHUB_CONFIG.OWNER, GITHUB_CONFIG.REPO, refName)
-            const currentCommitSha = ref.sha
-
             // Get tree of current commit
             const commit = await getCommit(token, GITHUB_CONFIG.OWNER, GITHUB_CONFIG.REPO, currentCommitSha)
             const baseTreeSha = commit.tree.sha
