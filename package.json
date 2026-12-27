@@ -2,7 +2,7 @@
   "name": "ryuchan",
   "type": "module",
   "version": "2.0.0",
-  "packageManager": "pnpm@11.15.0",
+  "packageManager": "pnpm@latest",
   "patchedDependencies": {
     "@applemusic-like-lyrics/core@0.5.2": "patches/@applemusic-like-lyrics__core.patch"
   },
