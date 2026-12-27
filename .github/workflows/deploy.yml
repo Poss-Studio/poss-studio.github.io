@@ -19,16 +19,20 @@ jobs:
 
       - name: Install, build, and upload your site
         uses: withastro/action@v5
+        env:
+          # RyuChan 通过这两个变量定位内容仓（与你 consts.ts 中的字段对应）
+          PUBLIC_GITHUB_OWNER: poss-studio
+          PUBLIC_GITHUB_REPO: poss-studio.github.io
+          # 如果你的 consts.ts 没有写死 App ID，这里也要补上
+          PUBLIC_GITHUB_APP_ID: ${{ vars.PUBLIC_GITHUB_APP_ID }}
+          # RyuChan 另一套变量名（部分版本使用），一起补上更稳
+          CONTENT_REPO_OWNER: poss-studio
+          CONTENT_REPO_NAME: poss-studio.github.io
         with:
-          # RyuChan 使用 pnpm，但这里不要写 package-manager。
-          # 让 Action 自动读取 package.json 中的 packageManager 字段，
-          # 避免与锁文件中的 pnpm 版本冲突。
           node-version: 22
-          # 如果 RyuChan 的 build 脚本中包含需要外部网络的步骤
-          # （如 prefetch:music），而 CI 中因此失败，
-          # 可以改为只跑 Astro 构建：
           package-manager: pnpm@latest
           build-cmd: pnpm astro build
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
