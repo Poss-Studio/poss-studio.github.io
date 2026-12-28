@@ -26,24 +26,24 @@ const aboutConfig: AboutConfig = {
     '🌱 坚信开源精神，积极参与开源项目，相信技术可以让世界变得更美好。'
   ],
   'avatar': '/profile.png',
-  'githubAvatar': 'https://github.com/kobaridev.png',
-  'githubUsername': 'kobaridev',
-  'githubRepo': 'RyuChan',
+  'githubAvatar': '/profile',
+  'githubUsername': 'Poss-Studio',
+  'githubRepo': 'poss-studio.github.io',
   'links': [
     {
-      'href': 'https://github.com/kobaridev',
+      'href': 'https://github.com/poss-studio',
       'ariaLabel': 'Github',
       'title': 'Github',
       'icon': 'lucide:github'
     },
     {
-      'href': 'https://twitter.com/xzz_ya',
+      'href': 'https://twitter.com/rexim',
       'ariaLabel': 'Twitter',
       'title': 'Twitter',
       'icon': 'lucide:twitter'
     },
     {
-      'href': 'mailto:xzzya03@outlook.com',
+      'href': 'mailto:ddt1472582022@outlook.com',
       'ariaLabel': 'Email',
       'title': 'Email',
       'icon': 'lucide:mail'
