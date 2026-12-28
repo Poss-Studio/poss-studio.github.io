@@ -15,13 +15,13 @@ export interface AboutConfig {
 const aboutConfig: AboutConfig = {
   'page': {
     'title': 'About Me',
-    'subtitle': '一个热爱生活与技术的普通人！'
+    'subtitle': '一个热爱生活与技术的开源爱好者！'
   },
-  'name': 'KoBariDev',
-  'displayName': 'Xiaozhang',
+  'name': 'Poss-Rexim',
+  'displayName': 'Rexim(Meow~!)',
   'title': '全栈开发者 & 开源爱好者',
   'description': [
-    '👋 你好！我是 KoBariDev，一名热爱技术的全栈开发者。',
+    '👋 你好！我是 Rexim，一名热爱技术的全栈开发者Meow~!。',
     '💻 专注于前端开发和用户体验设计，喜欢探索新技术，享受用代码解决问题的过程。',
     '🌱 坚信开源精神，积极参与开源项目，相信技术可以让世界变得更美好。'
   ],
