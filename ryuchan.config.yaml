@@ -118,7 +118,7 @@ user:
         title: BiliBili
         svg: ri:bilibili-line
 github:
-  owner: kobaridev
+  owner: rexim
   repo: RyuChan
   branch: main
   appId: ''
